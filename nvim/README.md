@@ -21,5 +21,6 @@ Keymaps and other non-plugin-manager config are mostly copied over from
 [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim/blob/master/init.lua).
 
 
-## TOODs:
-  * Mason install tree-sitter on first run
+## TODOs:
+  * Mason install tree-sitter-cli on first run
+  * Install ripgrep, fzf, npm

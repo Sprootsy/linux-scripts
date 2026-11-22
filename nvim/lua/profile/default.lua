@@ -170,6 +170,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
             })
         end
 
+        -- Show inlay hints (gopls: parameter names, inferred types, ...).
+        if client:supports_method("textDocument/inlayHint", event.buf) then
+            vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
+        end
+
         if client:supports_method("textDocument/implementation") then
             -- Create a keymap for vim.lsp.buf.implementation
         end
@@ -199,11 +204,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
--- autocomplete
+-- autocomplete is handled by blink.cmp (see lua/plugins/blink.lua), which
+-- already binds <C-space> to open/close its menu.
 vim.cmd([[set completeopt+=menuone,noselect,popup]])
-vim.keymap.set("i", "<c-space>", function()
-    vim.lsp.completion.get()
-end)
+
+-- Toggle LSP inlay hints in the current buffer.
+vim.keymap.set("n", "<leader>th", function()
+    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })
+    vim.lsp.inlay_hint.enable(not enabled, { bufnr = 0 })
+end, { desc = "[T]oggle inlay [H]ints" })
 
 -- Telescope fuzzy finder
 -- See `:help telescope.builtin
