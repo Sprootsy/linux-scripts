@@ -25,6 +25,7 @@ return {
         opts = {
             ensure_installed = {
                 "tree-sitter-cli",
+                "debugpy",
             },
             auto_update = false,
             run_on_start = true, -- automatically install / update on startup

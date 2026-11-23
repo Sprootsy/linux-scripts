@@ -23,5 +23,17 @@ return {
                 end
             end,
         },
+        {
+            "mfussenegger/nvim-dap-python",
+            dependencies = { "mason-org/mason.nvim" },
+            config = function()
+                local debugpy = require("mason-registry").get_package("debugpy"):get_install_path()
+                local python = debugpy .. "/venv/bin/python"
+                if vim.fn.has("win32") == 1 then
+                    python = debugpy .. "/venv/Scripts/python.exe"
+                end
+                require("dap-python").setup(python)
+            end,
+        },
     },
 }
