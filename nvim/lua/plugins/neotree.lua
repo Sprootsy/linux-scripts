@@ -49,6 +49,7 @@ return {
     },
     opts = {
         sources = { "filesystem", "buffers", "git_status", "document_symbols" },
+        reveal = true,
         source_selector = {
             winbar = true,
             statusline = false
