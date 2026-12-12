@@ -4,7 +4,7 @@ return {
     build = ":TSUpdate",
     config = function()
         local parsers =
-            { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc" }
+            { "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc", "regex", "rust"}
         local ts = require("nvim-treesitter")
         ts.install(parsers)
 
